@@ -1,97 +1,122 @@
----
-layout: home
-<!--title: Home-->
-<!--image: /assets/images/block.png-->
----
-
+<!doctype html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="dark">
+    <title>Steven Baker</title>
     <style>
-        .apptitle {
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(ellipse at center, #14243a 0%, #101419 65%);
+            color: #e7edf4;
+            font-family: system-ui, sans-serif;
+        }
+
+        main {
+            width: min(100%, 340px);
+            text-align: center;
+        }
+
+        h1 {
+            display: inline-block;
+            margin: 0;
+            font-size: clamp(28px, 8vw, 36px);
+            font-weight: 300;
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+            transition: color 200ms ease, text-shadow 200ms ease;
+        }
+
+        h1:hover {
+            color: #8dc5ff;
+            text-shadow: 0 0 20px #489bff80;
+        }
+
+        .handle {
             display: flex;
-            flex-direction: row;
             align-items: center;
-            justify-content: start;
-
-            height: 4em;
-
-            /*border: 2px solid green;*/
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0 28px;
+            color: #8dc5ff;
+            font: 15px ui-monospace, SFMono-Regular, Consolas, monospace;
         }
 
-        .apptitle * {
-            margin-bottom: 0;
-        }
-
-        .apptitle img {
-
-            max-height: 3em;
-
-
-            aspect-ratio: 1;
-            margin-right: 12px;
-
-            border: 1px solid black;
-            border-radius: 20%;
-        }
-
-        .apptitle p {
-            border: 2px solid blue;
-            line-height: 1em;
-        }
-
-        .appiconimage:hover {
-            scale: 1.1;
-        }
-
-        .appiconimage {
-            transition: scale 0.2s ease-in-out;
-            animation-duration: 1s;
-        }
-
-        .appstorelink {
-            opacity: 0.0;
-
-            transition: opacity 0.2s ease-in-out;
-        }
-
-        .appheader {
+        nav {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
 
-        .appheader:hover .appstorelink {
-            opacity: 1.0;
+        nav a {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid #42658d;
+            border-radius: 8px;
+            background: #192c43;
+            color: #b6d9ff;
+            transition: background 180ms ease, border-color 180ms ease,
+                        color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
         }
 
+        nav a svg {
+            width: 24px;
+            height: 24px;
+        }
 
+        nav a:hover,
+        nav a:focus-visible {
+            color: #fff;
+            background: #254a73;
+            border-color: #8dc5ff;
+            box-shadow: 0 4px 18px #428aff38;
+            transform: translateY(-2px);
+        }
+
+        nav a:focus-visible {
+            outline: 2px solid #8dc5ff;
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            h1, nav a {
+                transition: none;
+            }
+
+            nav a:hover, nav a:focus-visible {
+                transform: none;
+            }
+        }
     </style>
 </head>
-<h1>About Me</h1>
-<blockquote>A technology enthusiast and avid learner, Steven is a second-year computer science undergraduate at Georgia Tech with a keen attention to detail who employs his passion for exploring to create innovative solutions to challenging problems.</blockquote>
-
-<br>
-
-<h1>Apps</h1>
-{% for app in site.apps %}
-    {% if app.visible %}
-        <div class="app">
-            <div class="appheader">
-                <div class="apptitle">
-                    <img class="appiconimage" src="{{ app.icon }}" alt="{{ app.title }}">
-                    <h2>{{ app.title }}</a></h2>
-                </div>
-                {% if app.appstorelink %}
-                <div class="app-store-link">
-                    <a href="{{ app.appstorelink }}">
-                        <img src="assets/images/Download_on_the_App_Store_Badge_US-UK_RGB_wht_092917.svg" height="40px">
-                    </a>
-                </div>
-                {% else %}
-                    <p><i>Coming soon</i></p>
-                {% endif %}
-            </div>
-            {{ app.content }}
-
-        </div>
-    {% endif %}
-{% endfor %}
+<body>
+    <main>
+        <h1>Steven Baker</h1>
+        <p class="handle">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>sbdevelops</span>
+        </p>
+        <nav aria-label="Social profiles">
+            <a href="https://github.com/sbdevelops" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/steven-m-baker/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 19H4.97V9.45h2.96V19ZM6.45 8.14a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.04 19h-2.95v-4.64c0-1.11-.02-2.53-1.54-2.53-1.55 0-1.79 1.21-1.79 2.45V19H9.81V9.45h2.83v1.3h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.98 3.56 4.55V19Z"/></svg>
+            </a>
+        </nav>
+    </main>
+</body>
+</html>
